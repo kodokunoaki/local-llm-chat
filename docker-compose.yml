@@ -1,0 +1,70 @@
+services:
+  llm:
+    image: ${LLM_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --hf-repo
+      - ${MODEL_REPO:-Qwen/Qwen2.5-3B-Instruct-GGUF}
+      - --hf-file
+      - ${MODEL_FILE:-qwen2.5-3b-instruct-q4_k_m.gguf}
+      - --ctx-size
+      - ${LLM_CONTEXT_SIZE:-4096}
+      - --n-gpu-layers
+      - ${LLM_GPU_LAYERS:-18}
+    ports:
+      - "${LLM_HOST_PORT:-8081}:8080"
+    volumes:
+      - model-cache:/root/.cache
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -q -O - http://127.0.0.1:8080/v1/models >/dev/null 2>&1 || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - local-llm
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8080
+      LLM_BASE_URL: http://llm:8080/v1
+      LLM_API_KEY: ${LLM_API_KEY:-local-llm-chat}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-120}
+      MODEL_REPO: ${MODEL_REPO:-Qwen/Qwen2.5-3B-Instruct-GGUF}
+      MODEL_FILE: ${MODEL_FILE:-qwen2.5-3b-instruct-q4_k_m.gguf}
+      MODEL_NAME: ${MODEL_NAME:-Qwen2.5-3B-Instruct Q4_K_M}
+      LLM_CONTEXT_SIZE: ${LLM_CONTEXT_SIZE:-4096}
+      LLM_GPU_LAYERS: ${LLM_GPU_LAYERS:-18}
+      LLM_HOST_PORT: ${LLM_HOST_PORT:-8081}
+      DEFAULT_TEMPERATURE: ${DEFAULT_TEMPERATURE:-0.7}
+      DEFAULT_TOP_P: ${DEFAULT_TOP_P:-0.9}
+      DEFAULT_MIN_P: ${DEFAULT_MIN_P:-0.05}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      llm:
+        condition: service_healthy
+    networks:
+      - local-llm
+
+networks:
+  local-llm:
+
+volumes:
+  model-cache:
