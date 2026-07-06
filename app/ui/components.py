@@ -1,9 +1,9 @@
 from collections.abc import Callable
+from time import monotonic
 
 from nicegui import ui
 
 from app.core.config import settings
-from app.core.utils import safe_text
 from app.llm_client import LLMClient
 from app.schemas import ChatMessage, ChatRole, ConnectionStatus, SamplingParams
 
@@ -17,6 +17,7 @@ class ChatInterface:
             top_p=settings.default_top_p,
             min_p=settings.default_min_p,
         )
+        self._auto_scroll_enabled = True
         self._is_streaming = False
         self._message_column: ui.column | None = None
         self._prompt_input: ui.textarea | None = None
@@ -24,6 +25,7 @@ class ChatInterface:
         self._clear_button: ui.button | None = None
         self._status_label: ui.label | None = None
         self._status_dot: ui.element | None = None
+        self._live_response: ui.markdown | None = None
 
     def build(self) -> None:
         with ui.row().classes("app-shell w-full no-wrap max-[860px]:flex-col"):
@@ -74,6 +76,17 @@ class ChatInterface:
                 caption="Filters out unlikely words relative to the top choice.",
                 on_change=self._set_min_p,
             )
+            ui.separator()
+            ui.label("Chat").classes("section-title")
+            with ui.column().classes("w-full chat-option"):
+                ui.switch(
+                    "Auto-scroll",
+                    value=self._auto_scroll_enabled,
+                    on_change=self._set_auto_scroll,
+                ).props("color=teal dense").classes("auto-scroll-switch")
+                ui.label("Follow new tokens while the model responds.").classes(
+                    "control-caption"
+                )
 
     def _build_topbar(self) -> None:
         with ui.row().classes("topbar w-full items-center justify-between gap-4"):
@@ -97,7 +110,7 @@ class ChatInterface:
                 ).props("outline")
 
     def _build_composer(self) -> None:
-        with ui.row().classes("composer w-full items-end gap-3"):
+        with ui.row().classes("composer w-full items-center gap-3"):
             self._prompt_input = (
                 ui.textarea(
                     placeholder="Message your local model...",
@@ -182,17 +195,19 @@ class ChatInterface:
                 history, self._sampling
             ):
                 assistant_message.content += token
-                self._render_messages()
-                ui.run_javascript("window.scrollTo(0, document.body.scrollHeight)")
+                self._update_live_response(assistant_message.content)
             if not assistant_message.content:
                 assistant_message.content = "The model returned an empty response."
+                self._update_live_response(assistant_message.content, force=True)
         except Exception as error:  # pylint: disable=broad-exception-caught
             assistant_message.content = f"I could not reach the local model: {error}"
+            self._update_live_response(assistant_message.content, force=True)
             await self.refresh_status()
         finally:
             self._is_streaming = False
             self._set_busy(False)
-            self._render_messages()
+            self._update_live_response(assistant_message.content, force=True)
+            self._live_response = None
 
     def _render_empty_state(self) -> None:
         if self._message_column is None:
@@ -215,7 +230,34 @@ class ChatInterface:
                 label = "You" if message.role == ChatRole.USER else "Assistant"
                 with ui.column().classes(f"message {role_class}"):
                     ui.label(label).classes("message-label")
-                    ui.markdown(safe_text(message.content)).classes("bubble")
+                    if message.role == ChatRole.USER:
+                        ui.label(message.content).classes("bubble user-text")
+                    else:
+                        assistant_bubble = ui.markdown(message.content).classes(
+                            "bubble assistant-markdown"
+                        )
+                        if message.content == "Thinking...":
+                            self._live_response = assistant_bubble
+
+    def _update_live_response(self, content: str, force: bool = False) -> None:
+        if self._live_response is None:
+            return
+        now = monotonic()
+        last_update = getattr(self._live_response, "_last_stream_update", 0.0)
+        if not force and now - last_update < 0.05:
+            return
+        self._live_response.set_content(content)
+        setattr(self._live_response, "_last_stream_update", now)
+        if self._auto_scroll_enabled:
+            self._scroll_chat_to_bottom()
+
+    def _scroll_chat_to_bottom(self) -> None:
+        ui.run_javascript(
+            """
+            const chat = document.querySelector('.message-scroll');
+            if (chat) chat.scrollTop = chat.scrollHeight;
+            """
+        )
 
     def _set_status(self, status: ConnectionStatus) -> None:
         if self._status_label is not None:
@@ -242,3 +284,6 @@ class ChatInterface:
 
     def _set_min_p(self, value: float) -> None:
         self._sampling = self._sampling.model_copy(update={"min_p": value})
+
+    def _set_auto_scroll(self, event: object) -> None:
+        self._auto_scroll_enabled = bool(getattr(event, "value"))

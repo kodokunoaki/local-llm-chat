@@ -8,7 +8,10 @@
 
 A local web chat app for an OpenAI-compatible `llama.cpp` server. The app service is
 a NiceGUI Python UI, and the model service is the official `llama.cpp` server image
-running Qwen2.5-3B-Instruct GGUF by default.
+running Qwen2.5-3B-Instruct GGUF by default. Assistant responses stream into
+markdown-formatted chat bubbles, including readable code blocks. The app shell stays
+fixed to the browser window while the chat transcript scrolls internally, and
+auto-scroll can be toggled while the model responds.
 
 ## Prerequisites
 

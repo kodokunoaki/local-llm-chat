@@ -24,6 +24,17 @@ GLOBAL_CSS = f"""
     --chat-success: {SUCCESS_COLOR};
 }}
 
+html,
+body,
+#app,
+.nicegui-content,
+.q-layout,
+.q-page-container,
+.q-page {{
+    height: 100%;
+    overflow: hidden;
+}}
+
 body {{
     background:
         radial-gradient(circle at 12% 4%, rgba(20, 184, 166, 0.12), transparent 26rem),
@@ -31,16 +42,20 @@ body {{
     color: var(--chat-text);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
+    margin: 0;
 }}
 
 .q-page {{
-    min-height: 100vh;
+    min-height: 0;
 }}
 
 .app-shell {{
-    min-height: 100vh;
+    box-sizing: border-box;
+    height: 100vh;
+    max-height: 100vh;
     padding: 18px;
     gap: 18px;
+    overflow: hidden;
 }}
 
 .settings-rail {{
@@ -50,6 +65,8 @@ body {{
     backdrop-filter: blur(18px);
     border-radius: 8px;
     padding: 16px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
 }}
 
 .chat-panel {{
@@ -57,11 +74,13 @@ body {{
     background: rgba(17, 20, 27, 0.78);
     backdrop-filter: blur(18px);
     border-radius: 8px;
-    min-height: calc(100vh - 36px);
+    height: calc(100vh - 36px);
+    min-height: 0;
     overflow: hidden;
 }}
 
 .topbar {{
+    flex: 0 0 auto;
     min-height: 72px;
     padding: 16px 18px;
     border-bottom: 1px solid var(--chat-border);
@@ -93,9 +112,12 @@ body {{
 }}
 
 .message-scroll {{
-    height: calc(100vh - 192px);
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
     padding: 22px;
     overflow-y: auto;
+    overscroll-behavior: contain;
 }}
 
 .message {{
@@ -109,7 +131,43 @@ body {{
     border-radius: 8px;
     padding: 13px 15px;
     line-height: 1.55;
+}}
+
+.user-text {{
     white-space: pre-wrap;
+}}
+
+.assistant-markdown {{
+    white-space: normal;
+}}
+
+.assistant-markdown p {{
+    margin: 0 0 0.85rem;
+}}
+
+.assistant-markdown p:last-child {{
+    margin-bottom: 0;
+}}
+
+.assistant-markdown pre {{
+    margin: 0.85rem 0;
+    padding: 12px;
+    overflow-x: auto;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px;
+    background: rgba(3, 7, 18, 0.72);
+}}
+
+.assistant-markdown code {{
+    color: #d1fae5;
+    font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 0.92em;
+}}
+
+.assistant-markdown :not(pre) > code {{
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(20, 184, 166, 0.16);
 }}
 
 .message.user {{
@@ -135,13 +193,47 @@ body {{
 }}
 
 .composer {{
+    flex: 0 0 auto;
     padding: 14px 18px 18px;
     border-top: 1px solid var(--chat-border);
     background: rgba(9, 11, 16, 0.58);
 }}
 
 .composer .q-field__control {{
+    min-height: 56px;
     border-radius: 8px;
+    background: rgba(9, 11, 16, 0.72);
+    color: var(--chat-text);
+}}
+
+.composer .q-field__marginal {{
+    height: 56px;
+}}
+
+.composer .q-btn {{
+    align-self: center;
+    min-width: 106px;
+    height: 56px;
+    margin: 0;
+}}
+
+.composer .q-field__native,
+.composer .q-field__input,
+.composer textarea,
+.composer input {{
+    color: var(--chat-text) !important;
+    caret-color: var(--chat-primary);
+}}
+
+.composer .q-field__native::placeholder,
+.composer textarea::placeholder,
+.composer input::placeholder {{
+    color: var(--chat-muted) !important;
+    opacity: 0.78;
+}}
+
+.composer .q-field__label {{
+    color: var(--chat-muted);
 }}
 
 .control-caption {{
@@ -149,6 +241,24 @@ body {{
     font-size: 12px;
     line-height: 1.35;
     margin-top: -8px;
+}}
+
+.auto-scroll-switch {{
+    color: var(--chat-text);
+    font-size: 14px;
+    font-weight: 600;
+}}
+
+.auto-scroll-switch .q-toggle__label {{
+    color: var(--chat-text);
+}}
+
+.chat-option {{
+    gap: 6px;
+}}
+
+.chat-option .control-caption {{
+    margin-top: 0;
 }}
 
 .section-title {{
@@ -172,19 +282,22 @@ body {{
 
 @media (max-width: 860px) {{
     .app-shell {{
+        height: 100dvh;
+        max-height: 100dvh;
         padding: 10px;
     }}
 
     .settings-rail {{
         width: 100%;
+        max-height: 34dvh;
     }}
 
     .chat-panel {{
-        min-height: 76vh;
+        height: auto;
+        flex: 1 1 auto;
     }}
 
     .message-scroll {{
-        height: 58vh;
         padding: 14px;
     }}
 }}
