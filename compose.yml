@@ -21,11 +21,11 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - "wget -q -O - http://127.0.0.1:8080/v1/models >/dev/null 2>&1 || exit 1"
+        - "curl -fsS http://127.0.0.1:8080/v1/models >/dev/null || exit 1"
       interval: 10s
       timeout: 5s
-      retries: 30
-      start_period: 30s
+      retries: 90
+      start_period: 10m
     deploy:
       resources:
         reservations:
@@ -59,7 +59,7 @@ services:
       - "${APP_PORT:-8080}:8080"
     depends_on:
       llm:
-        condition: service_healthy
+        condition: service_started
     networks:
       - local-llm
 

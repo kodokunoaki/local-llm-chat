@@ -33,7 +33,8 @@ Open <http://localhost:8080>.
 
 The first model start downloads the GGUF file through `llama.cpp`'s Hugging Face
 loader and caches it in the `model-cache` Docker volume. Later rebuilds reuse that
-cache.
+cache. The app starts while the model is still loading and shows connection status
+until `llama.cpp` is ready.
 
 The Compose file defaults to `ghcr.io/ggml-org/llama.cpp:server-cuda` and includes an
 NVIDIA GPU reservation. On a CPU-only machine, set these values in `.env`:
