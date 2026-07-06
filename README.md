@@ -3,8 +3,8 @@
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![uv managed](https://img.shields.io/badge/dependencies-uv-654FF0?logo=uv&logoColor=white)
 ![ruff format](https://img.shields.io/badge/format-ruff-D7FF64?logo=ruff&logoColor=111111)
-![pylint](https://img.shields.io/badge/lint-pylint-2E8B57)
-![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+[![Lint](https://github.com/kodokunoaki/local-llm-chat/actions/workflows/lint.yml/badge.svg)](https://github.com/kodokunoaki/local-llm-chat/actions/workflows/lint.yml)
+[![Tests](https://github.com/kodokunoaki/local-llm-chat/actions/workflows/test.yml/badge.svg)](https://github.com/kodokunoaki/local-llm-chat/actions/workflows/test.yml)
 
 A local web chat app for an OpenAI-compatible `llama.cpp` server. The app service is
 a NiceGUI Python UI, and the model service is the official `llama.cpp` server image
