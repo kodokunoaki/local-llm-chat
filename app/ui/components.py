@@ -4,6 +4,7 @@ from time import monotonic
 from nicegui import ui
 
 from app.core.config import settings
+from app.core.utils import safe_markdown
 from app.llm_client import LLMClient
 from app.schemas import ChatMessage, ChatRole, ConnectionStatus, SamplingParams
 
@@ -233,9 +234,9 @@ class ChatInterface:
                     if message.role == ChatRole.USER:
                         ui.label(message.content).classes("bubble user-text")
                     else:
-                        assistant_bubble = ui.markdown(message.content).classes(
-                            "bubble assistant-markdown"
-                        )
+                        assistant_bubble = ui.markdown(
+                            safe_markdown(message.content)
+                        ).classes("bubble assistant-markdown")
                         if message.content == "Thinking...":
                             self._live_response = assistant_bubble
 
@@ -246,7 +247,7 @@ class ChatInterface:
         last_update = getattr(self._live_response, "_last_stream_update", 0.0)
         if not force and now - last_update < 0.05:
             return
-        self._live_response.set_content(content)
+        self._live_response.set_content(safe_markdown(content))
         setattr(self._live_response, "_last_stream_update", now)
         if self._auto_scroll_enabled:
             self._scroll_chat_to_bottom()

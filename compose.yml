@@ -15,7 +15,7 @@ services:
       - --n-gpu-layers
       - ${LLM_GPU_LAYERS:-18}
     ports:
-      - "${LLM_HOST_PORT:-8081}:8080"
+      - "127.0.0.1:${LLM_HOST_PORT:-8081}:8080"
     volumes:
       - model-cache:/root/.cache
     healthcheck:
@@ -56,7 +56,7 @@ services:
       DEFAULT_TOP_P: ${DEFAULT_TOP_P:-0.9}
       DEFAULT_MIN_P: ${DEFAULT_MIN_P:-0.05}
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:
       llm:
         condition: service_started

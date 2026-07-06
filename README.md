@@ -39,6 +39,10 @@ loader and caches it in the `model-cache` Docker volume. Later rebuilds reuse th
 cache. The app starts while the model is still loading and shows connection status
 until `llama.cpp` is ready.
 
+Docker publishes both the app and raw LLM ports on `127.0.0.1` by default, so the
+services are reachable from this machine without being exposed to the rest of your
+network.
+
 The Compose file defaults to `ghcr.io/ggml-org/llama.cpp:server-cuda` and includes an
 NVIDIA GPU reservation. On a CPU-only machine, set these values in `.env`:
 

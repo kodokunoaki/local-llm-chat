@@ -9,12 +9,6 @@ from app.ui.styles import GLOBAL_CSS, PRIMARY_COLOR
 
 def create_page() -> None:
     ui.colors(primary=PRIMARY_COLOR)
-    ui.add_head_html(
-        '<link rel="preconnect" href="https://fonts.googleapis.com">'
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;'
-        '500;600;700&display=swap" rel="stylesheet">'
-    )
     ui.add_css(GLOBAL_CSS)
     ChatInterface(LLMClient()).build()
 
