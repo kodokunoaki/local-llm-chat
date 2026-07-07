@@ -13,6 +13,18 @@ markdown-formatted chat bubbles, including readable code blocks. The app shell s
 fixed to the browser window while the chat transcript scrolls internally, and
 auto-scroll can be toggled while the model responds.
 
+## Screenshots
+
+![local-llm-chat overview](docs/screenshots/overview.svg)
+
+The main view keeps local sampling controls beside a streaming chat transcript, with
+model status and quick refresh/clear actions in the top bar.
+
+![Settings panel](docs/screenshots/settings-panel.svg)
+
+The settings rail exposes the three default sampling controls and a simple
+auto-scroll toggle.
+
 ## Prerequisites
 
 - Docker and Docker Compose

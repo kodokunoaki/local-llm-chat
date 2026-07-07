@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="920" viewBox="0 0 1840 920" role="img" aria-labelledby="title desc">
+  <title id="title">Chat overview screenshot</title>
+  <desc id="desc">The local-llm-chat interface with a settings rail, connected status, chat transcript, and message composer.</desc>
+  <defs>
+    <style>
+      .bg { fill: #090b10; }
+      .panel { fill: #11141b; stroke: #273142; stroke-width: 1; }
+      .top { fill: #090b10; opacity: 0.46; }
+      .composer { fill: #090b10; opacity: 0.58; }
+      .input { fill: #090b10; stroke: #0a101b; stroke-width: 1; }
+      .bubble { fill: #171b24; stroke: #273142; stroke-width: 1; }
+      .user { fill: #0f3f3d; stroke: #16766f; stroke-width: 1; }
+      .code { fill: #070b15; stroke: #1b2433; stroke-width: 1; }
+      .btn { fill: #0d9488; }
+      .outline { fill: none; stroke: #14b8a6; stroke-width: 1; }
+      .rule { stroke: #171b24; stroke-width: 1; }
+      .divider { stroke: #273142; stroke-width: 1; }
+      .text { fill: #f4f7fb; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .muted { fill: #98a2b3; }
+      .teal { fill: #14b8a6; }
+      .green { fill: #34d399; }
+      .code-green { fill: #00e676; font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      .code-blue { fill: #536dfe; font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      .code-red { fill: #ff5252; font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+      .track { stroke: #090b10; stroke-width: 4; stroke-linecap: round; }
+      .active { stroke: #14b8a6; stroke-width: 4; stroke-linecap: round; }
+      .knob { fill: #0d9488; }
+    </style>
+  </defs>
+  <rect class="bg" width="1840" height="920"/>
+
+  <rect class="panel" x="14.5" y="13.5" width="320" height="512" rx="8"/>
+  <text class="text" x="32" y="47" font-size="18" font-weight="700">local-llm-chat</text>
+  <text class="text muted" x="32" y="82" font-size="14">Local model controls</text>
+  <line class="rule" x1="32" y1="103" x2="318" y2="103"/>
+  <text class="text" x="32" y="134" font-size="14" font-weight="700">SAMPLING</text>
+  <text class="text" x="32" y="170" font-size="15" font-weight="700">Temperature</text>
+  <text class="text muted" x="288" y="169" font-size="14">0.70</text>
+  <line class="track" x1="34" y1="194" x2="318" y2="194"/>
+  <line class="active" x1="34" y1="194" x2="132" y2="194"/>
+  <circle class="knob" cx="132" cy="194" r="8"/>
+  <text class="text muted" x="32" y="216" font-size="13">Higher = more random, lower = more focused.</text>
+  <text class="text" x="32" y="250" font-size="15" font-weight="700">Top-p</text>
+  <text class="text muted" x="288" y="250" font-size="14">0.90</text>
+  <line class="track" x1="34" y1="274" x2="318" y2="274"/>
+  <line class="active" x1="34" y1="274" x2="289" y2="274"/>
+  <circle class="knob" cx="289" cy="274" r="8"/>
+  <text class="text muted" x="32" y="296" font-size="13">Limits word choices to the most likely options.</text>
+  <text class="text" x="32" y="330" font-size="15" font-weight="700">Min-p</text>
+  <text class="text muted" x="288" y="330" font-size="14">0.05</text>
+  <line class="track" x1="34" y1="354" x2="318" y2="354"/>
+  <line class="active" x1="34" y1="354" x2="48" y2="354"/>
+  <circle class="knob" cx="48" cy="354" r="8"/>
+  <text class="text muted" x="32" y="376" font-size="13">Filters out unlikely words relative to the top</text>
+  <text class="text muted" x="32" y="392" font-size="13">choice.</text>
+  <line class="rule" x1="32" y1="412" x2="318" y2="412"/>
+  <text class="text" x="32" y="444" font-size="14" font-weight="700">CHAT</text>
+  <rect class="teal" x="32" y="467" width="36" height="17" rx="8.5" opacity="0.75"/>
+  <circle class="knob" cx="55" cy="475.5" r="10"/>
+  <text class="text" x="72" y="479" font-size="15" font-weight="700">Auto-scroll</text>
+  <text class="text muted" x="32" y="503" font-size="13">Follow new tokens while the model responds.</text>
+
+  <rect class="panel" x="353.5" y="13.5" width="1472" height="906" rx="8"/>
+  <rect class="top" x="354" y="14" width="1471" height="77"/>
+  <line class="divider" x1="354" y1="91" x2="1825" y2="91"/>
+  <text class="text" x="372" y="47" font-size="18" font-weight="700">Chat</text>
+  <circle class="green" cx="376" cy="66" r="4.5"/>
+  <text class="text muted" x="389" y="70" font-size="14">Connected to Qwen/Qwen2.5-3B-Instruct-GGUF</text>
+  <text class="teal" x="1609" y="57" font-size="14">REFRESH</text>
+  <rect class="outline" x="1692" y="35.5" width="114" height="35" rx="2"/>
+  <text class="teal" x="1732" y="58" font-size="14">CLEAR</text>
+
+  <text class="text muted" x="1242" y="143" font-size="12" font-weight="700">YOU</text>
+  <rect class="user" x="1242" y="170.5" width="560" height="49" rx="8"/>
+  <text class="text" x="1258" y="200" font-size="14" font-weight="700">Write simple python decorator for caching and write 2-3 sentences explanation.</text>
+
+  <text class="text muted" x="376" y="266" font-size="12" font-weight="700">ASSISTANT</text>
+  <rect class="bubble" x="375.5" y="292.5" width="820" height="468" rx="8"/>
+  <text class="text" x="392" y="322" font-size="14" font-weight="700">Certainly! Below is a simple Python decorator for caching function results:</text>
+  <rect class="code" x="392.5" y="342.5" width="787" height="252" rx="7"/>
+  <text class="code-green" x="406" y="366" font-size="12">import</text>
+  <text class="code-blue" x="452" y="366" font-size="12">functools</text>
+  <text class="code-green" x="406" y="384" font-size="12">from functools import lru_cache</text>
+  <text class="code-green" x="406" y="402" font-size="12">import time</text>
+  <text class="code-green" x="406" y="438" font-size="12">def</text>
+  <text class="code-blue" x="434" y="438" font-size="12">cache_decorator</text>
+  <text class="text mono" x="536" y="438" font-size="12">(func):</text>
+  <text class="text mono" x="434" y="456" font-size="12">@functools.lru_cache(maxsize=</text>
+  <text class="code-green" x="623" y="456" font-size="12">None</text>
+  <text class="text mono" x="656" y="456" font-size="12">)</text>
+  <text class="code-green" x="434" y="474" font-size="12">def</text>
+  <text class="code-blue" x="462" y="474" font-size="12">wrapper</text>
+  <text class="text mono" x="512" y="474" font-size="12">(*args, **kwargs):</text>
+  <text class="text mono" x="462" y="492" font-size="12">start_time = time.time()</text>
+  <text class="text mono" x="462" y="510" font-size="12">result = func(*args, **kwargs)</text>
+  <text class="text mono" x="462" y="528" font-size="12">end_time = time.time()</text>
+  <text class="code-green" x="462" y="546" font-size="12">print</text>
+  <text class="code-red" x="504" y="546" font-size="12">(f"Function took seconds to execute.")</text>
+  <text class="code-green" x="462" y="564" font-size="12">return</text>
+  <text class="text mono" x="512" y="564" font-size="12">result</text>
+  <text class="code-green" x="434" y="582" font-size="12">return</text>
+  <text class="text mono" x="484" y="582" font-size="12">wrapper</text>
+  <text class="text" x="392" y="619" font-size="14" font-weight="700">This decorator uses</text>
+  <rect class="user" x="529" y="604" width="109" height="20" rx="4"/>
+  <text class="text mono" x="536" y="619" font-size="12">functools.lru_cache</text>
+  <text class="text" x="646" y="619" font-size="14" font-weight="700">to cache the results of the function.</text>
+  <text class="text" x="392" y="641" font-size="14" font-weight="700">It also measures execution time and prints it. The</text>
+  <rect class="user" x="687" y="626" width="94" height="20" rx="4"/>
+  <text class="text mono" x="694" y="641" font-size="12">maxsize=None</text>
+  <text class="text" x="788" y="641" font-size="14" font-weight="700">parameter allows all cached results.</text>
+  <text class="text" x="392" y="699" font-size="14" font-weight="700">2-3 sentences explanation: This decorator caches function results to avoid</text>
+  <text class="text" x="392" y="720" font-size="14" font-weight="700">repeated execution for the same input. It also tracks execution time, providing</text>
+  <text class="text" x="392" y="741" font-size="14" font-weight="700">quick insight into performance.</text>
+
+  <line class="divider" x1="354" y1="843" x2="1825" y2="843"/>
+  <rect class="composer" x="354" y="844" width="1471" height="75"/>
+  <rect class="input" x="372.5" y="858.5" width="1317" height="56" rx="8"/>
+  <text class="text muted" x="384" y="891" font-size="14">Message your local model...</text>
+  <rect class="btn" x="1700" y="858" width="106" height="56" rx="4"/>
+  <text class="text" x="1749" y="892" font-size="14" font-weight="700">SEND</text>
+</svg>
